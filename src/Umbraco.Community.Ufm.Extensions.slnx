@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="../.github/CONTRIBUTING.md" />
+    <File Path="../.github/README.md" />
+    <File Path="../docs/README_nuget.md" />
+    <File Path="../umbraco-marketplace.json" />
+  </Folder>
+  <Project Path="Umbraco.Community.Ufm.Extensions.TestSite/Umbraco.Community.Ufm.Extensions.TestSite.csproj" />
+  <Project Path="Umbraco.Community.Ufm.Extensions.TestSite.v16/Umbraco.Community.Ufm.Extensions.TestSite.v16.csproj" />
+  <Project Path="Umbraco.Community.Ufm.Extensions/Umbraco.Community.Ufm.Extensions.csproj" />
+</Solution>

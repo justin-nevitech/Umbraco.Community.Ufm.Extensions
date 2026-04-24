@@ -1,0 +1,61 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+  <PropertyGroup>
+    <TargetFrameworks>net9.0;net10.0</TargetFrameworks>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <StaticWebAssetBasePath>/</StaticWebAssetBasePath>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <Product>Umbraco.Community.Ufm.Extensions</Product>
+    <PackageId>Umbraco.Community.Ufm.Extensions</PackageId>
+    <Title>Umbraco.Community.Ufm.Extensions</Title>
+    <Description>Extensions for Umbraco Flavoured Markdown (Ufm). Adds contentTypeName and contentTypeAlias components, and injects $contentTypeName / $contentTypeAlias into the UfmJS scope so block labels can fall back to the content type — restoring V13-style { title || $contentTypeName } expressions in Umbraco v16 and v17+. Supports Umbraco 16 (.NET 9) and Umbraco 17 (.NET 10).</Description>
+    <PackageTags>umbraco;umbraco-marketplace;ufm;block-editor;block-list;block-grid</PackageTags>
+    <Authors>Justin Neville</Authors>
+    <Copyright>$([System.DateTime]::UtcNow.ToString(`yyyy`)) © Justin Neville</Copyright>
+    <PackageProjectUrl>https://github.com/justin-nevitech/Umbraco.Community.Ufm.Extensions</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/justin-nevitech/Umbraco.Community.Ufm.Extensions</RepositoryUrl>
+    <PackageReadmeFile>README_nuget.md</PackageReadmeFile>
+    <RepositoryType>git</RepositoryType>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageIcon>icon.png</PackageIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Umbraco.Cms.Web.Common" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Don't include the client folder as part of the NuGet pack -->
+    <Compile Remove="Client\**" />
+    <Content Remove="Client\**" />
+    <EmbeddedResource Remove="Client\**" />
+    <None Remove="Client\**" />
+
+    <!-- Keep umbraco-package.json visible in the solution but don't pack it (it's bundled into wwwroot at build time) -->
+    <None Include="Client\public\umbraco-package.json" Pack="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\..\docs\README_nuget.md">
+      <Pack>True</Pack>
+      <PackagePath>\</PackagePath>
+    </None>
+    <None Include="..\..\LICENSE">
+      <Pack>True</Pack>
+      <PackagePath>\</PackagePath>
+    </None>
+    <None Include="..\..\docs\icon.png">
+      <Pack>True</Pack>
+      <PackagePath>\</PackagePath>
+    </None>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Client\src\elements\" />
+    <Folder Include="Client\src\components\" />
+    <Folder Include="Client\src\helpers\" />
+  </ItemGroup>
+
+</Project>

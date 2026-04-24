@@ -1,0 +1,25 @@
+{
+    "$schema": "https://marketplace.umbraco.com/umbraco-marketplace-schema.json",
+    "AuthorDetails": {
+      "Name": "Justin Neville",
+      "ImageUrl": "https://github.com/justin-nevitech.png"
+    },
+    "Category": "Editor Tools",
+    "Description": "Extends Umbraco Flavoured Markdown (Ufm) with contentTypeName and contentTypeAlias components, and injects $contentTypeName / $contentTypeAlias scope variables into UfmJS expressions so block labels can fall back to the content type — restoring V13-style { title || $contentTypeName } expressions in Umbraco v16 and v17+. Supports Umbraco 16 (.NET 9) and Umbraco 17 (.NET 10).",
+    "LicenseTypes": [ "Free" ],
+    "IssueTrackerUrl": "https://github.com/justin-nevitech/Umbraco.Community.Ufm.Extensions/issues",
+    "PackageType": "Package",
+    "Tags": [ "Ufm", "Block Editor", "Block List", "Block Grid", "Labels", "Backoffice" ],
+    "Title": "Umbraco.Community.Ufm.Extensions",
+    "IconUrl": "https://raw.githubusercontent.com/justin-nevitech/Umbraco.Community.Ufm.Extensions/main/docs/icon.png",
+    "Screenshots": [
+      {
+        "ImageUrl": "https://raw.githubusercontent.com/justin-nevitech/Umbraco.Community.Ufm.Extensions/main/docs/screenshot-showing-the-content-type-name-and-alias-being-used-on-a-block-list.png",
+        "Caption": "Content type name and alias rendered in a Block List label"
+      },
+      {
+        "ImageUrl": "https://raw.githubusercontent.com/justin-nevitech/Umbraco.Community.Ufm.Extensions/main/docs/screenshot-showing-the-block-list-configuration-with-the-label-using-content-type-name-and-alias.png",
+        "Caption": "Configuring a Block List block type label with contentTypeName and contentTypeAlias"
+      }
+    ]
+  }

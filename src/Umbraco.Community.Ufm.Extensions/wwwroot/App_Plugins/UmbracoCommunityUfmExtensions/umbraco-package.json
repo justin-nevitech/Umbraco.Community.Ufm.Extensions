@@ -1,0 +1,14 @@
+{
+  "id": "Umbraco.Community.Ufm.Extensions",
+  "name": "Umbraco.Community.Ufm.Extensions",
+  "version": "0.0.0",
+  "allowTelemetry": true,
+  "extensions": [
+    {
+      "name": "Umbraco Community Ufm Extensions Bundle",
+      "alias": "Umbraco.Community.Ufm.Extensions.Bundle",
+      "type": "bundle",
+      "js": "/App_Plugins/UmbracoCommunityUfmExtensions/umbraco-community-ufm-extensions.js"
+    }
+  ]
+}
