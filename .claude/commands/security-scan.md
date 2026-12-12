@@ -3,7 +3,9 @@ Perform a security review of `src/Umbraco.Community.Ufm.Extensions/` and its cli
 ## Dependency Review
 Run:
 ```bash
-dotnet list src/Umbraco.Community.Ufm.Extensions/Umbraco.Community.Ufm.Extensions.csproj package --vulnerable
+dotnet list src/Umbraco.Community.Ufm.Extensions.v17/Umbraco.Community.Ufm.Extensions.v17.csproj package --vulnerable
+dotnet list src/Umbraco.Community.Ufm.Extensions.v18/Umbraco.Community.Ufm.Extensions.v18.csproj package --vulnerable
+dotnet list src/Umbraco.Community.Ufm.Extensions.v19/Umbraco.Community.Ufm.Extensions.v19.csproj package --vulnerable
 ```
 Report any known CVEs. Ignore transitive warnings from Umbraco core packages that have no fix available.
 

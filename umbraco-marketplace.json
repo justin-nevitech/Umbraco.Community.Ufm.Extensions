@@ -5,7 +5,7 @@
       "ImageUrl": "https://github.com/justin-nevitech.png"
     },
     "Category": "Editor Tools",
-    "Description": "Extends Umbraco Flavoured Markdown (Ufm) with contentTypeName and contentTypeAlias components, and injects $contentTypeName / $contentTypeAlias scope variables into UfmJS expressions so block labels can fall back to the content type — restoring V13-style { title || $contentTypeName } expressions in Umbraco v16 and v17+. Supports Umbraco 16 (.NET 9) and Umbraco 17 (.NET 10).",
+    "Description": "Extends Umbraco Flavoured Markdown (Ufm) with contentTypeName and contentTypeAlias components, and injects $contentTypeName / $contentTypeAlias scope variables into UfmJS expressions so block labels can fall back to the content type — restoring V13-style { title || $contentTypeName } expressions in Umbraco 17, 18 and 19. Install the package major that matches your Umbraco major (17.x, 18.x or 19.x).",
     "LicenseTypes": [ "Free" ],
     "IssueTrackerUrl": "https://github.com/justin-nevitech/Umbraco.Community.Ufm.Extensions/issues",
     "PackageType": "Package",

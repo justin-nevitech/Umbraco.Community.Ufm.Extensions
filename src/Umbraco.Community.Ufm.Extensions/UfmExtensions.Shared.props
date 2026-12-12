@@ -1,0 +1,60 @@
+<Project>
+
+  <!--
+    Shared definition for the package projects that ship this component:
+
+      Umbraco.Community.Ufm.Extensions.v17\...v17.csproj  -> Umbraco 17 (net10.0)
+      Umbraco.Community.Ufm.Extensions.v18\...v18.csproj  -> Umbraco 18 (net10.0)
+      Umbraco.Community.Ufm.Extensions.v19\...v19.csproj  -> Umbraco 19 (net11.0)
+
+    This directory (Umbraco.Community.Ufm.Extensions) is NOT a project. It is the single home
+    for the TypeScript client and the built backoffice assets (wwwroot/App_Plugins). The
+    wrapper projects above produce the same assembly name and PackageId; only the Umbraco
+    package range and the target framework (net10.0 is the default here; .v19 overrides it
+    with net11.0) differ. See docs/BUILDING.md.
+  -->
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <StaticWebAssetBasePath>/</StaticWebAssetBasePath>
+    <RootNamespace>Umbraco.Community.Ufm.Extensions</RootNamespace>
+    <AssemblyName>Umbraco.Community.Ufm.Extensions</AssemblyName>
+
+    <!-- Directory holding the client and the built backoffice assets. Each wrapper project
+         mirrors wwwroot into its own folder - see SharedBackofficeAssets.targets. -->
+    <UfmExtensionsSharedDir>$(MSBuildThisFileDirectory)</UfmExtensionsSharedDir>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <Product>Umbraco.Community.Ufm.Extensions</Product>
+    <PackageId>Umbraco.Community.Ufm.Extensions</PackageId>
+    <Title>Umbraco.Community.Ufm.Extensions</Title>
+    <Description>Extensions for Umbraco Flavoured Markdown (Ufm). Adds contentTypeName and contentTypeAlias components, and injects $contentTypeName / $contentTypeAlias into the UfmJS scope so block labels can fall back to the content type — restoring V13-style { title || $contentTypeName } expressions in Umbraco 17, 18 and 19. Install the package major that matches your Umbraco major.</Description>
+    <PackageTags>umbraco;umbraco-marketplace;ufm;block-editor;block-list;block-grid</PackageTags>
+    <Authors>Justin Neville</Authors>
+    <Copyright>$([System.DateTime]::UtcNow.ToString(`yyyy`)) © Justin Neville</Copyright>
+    <PackageProjectUrl>https://github.com/justin-nevitech/Umbraco.Community.Ufm.Extensions</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/justin-nevitech/Umbraco.Community.Ufm.Extensions</RepositoryUrl>
+    <PackageReadmeFile>README_nuget.md</PackageReadmeFile>
+    <RepositoryType>git</RepositoryType>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageIcon>icon.png</PackageIcon>
+  </PropertyGroup>
+
+  <!-- Keep the TypeScript client's manifest visible in the IDE without packing it (the built
+       copy under wwwroot/App_Plugins is what ships). -->
+  <ItemGroup>
+    <None Include="$(MSBuildThisFileDirectory)Client\public\umbraco-package.json"
+          Link="Client\umbraco-package.json" Pack="false" />
+  </ItemGroup>
+
+  <!-- Packaged docs. -->
+  <ItemGroup>
+    <None Include="$(MSBuildThisFileDirectory)..\..\docs\README_nuget.md" Pack="true" PackagePath="\" />
+    <None Include="$(MSBuildThisFileDirectory)..\..\LICENSE" Pack="true" PackagePath="\" />
+    <None Include="$(MSBuildThisFileDirectory)..\..\docs\icon.png" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+</Project>

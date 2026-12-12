@@ -1,0 +1,57 @@
+<Project>
+
+  <!--
+    Imported by every wrapper package project (.v17, .v18, .v19), none of which has assets of
+    its own.
+
+    The built backoffice assets (wwwroot/App_Plugins) live in the shared directory
+    (Umbraco.Community.Ufm.Extensions). They cannot simply be <Content Include>d from there with
+    Link metadata, because of how the SDK discovers static web assets:
+
+        ResolveProjectStaticWebAssets calls DefineStaticWebAssets with:
+            CandidateAssets   = @(Content) matching "wwwroot/**"
+            ContentRoot       = $(MSBuildProjectDirectory)\wwwroot\    (hardcoded)
+
+    A linked file matches the pattern but is then recorded against THIS project's wwwroot,
+    which would not exist, so the site fails at startup with DirectoryNotFoundException from
+    StaticWebAssetsLoader.
+
+    So the assets are mirrored into this project's own wwwroot, giving the pipeline a real
+    directory that matches the content root it records. The mirrored folder is build output
+    and is git-ignored. Vite content-hashes its chunk names, so files in the mirror that no
+    longer exist in the shared folder are deleted; otherwise stale chunks would be packed.
+
+    The mirror runs at two points because the candidate @(Content) items come from the default
+    item globs, which are expanded during project EVALUATION - before any target runs:
+
+      * after Restore, so that the build-phase evaluation of a cold build (fresh clone or
+        cleaned tree, where the folder does not exist yet) already sees the files;
+      * before ResolveProjectStaticWebAssets, to keep the mirror current within a build when
+        the client assets have been rebuilt.
+  -->
+
+  <Target Name="MirrorSharedBackofficeAssets"
+          AfterTargets="Restore"
+          BeforeTargets="ResolveProjectStaticWebAssets">
+
+    <Error Condition="'$(UfmExtensionsSharedDir)' == ''"
+           Text="UfmExtensionsSharedDir is not set. SharedBackofficeAssets.targets must be imported after UfmExtensions.Shared.props." />
+
+    <ItemGroup>
+      <_UfmSharedAsset Include="$(UfmExtensionsSharedDir)wwwroot\**\*" />
+      <_UfmMirrorExpected Include="@(_UfmSharedAsset->'$(MSBuildProjectDirectory)\wwwroot\%(RecursiveDir)%(Filename)%(Extension)')" />
+      <_UfmMirrorExisting Include="$(MSBuildProjectDirectory)\wwwroot\**\*" />
+      <_UfmMirrorStale Include="@(_UfmMirrorExisting)" Exclude="@(_UfmMirrorExpected)" />
+    </ItemGroup>
+
+    <Error Condition="'@(_UfmSharedAsset)' == ''"
+           Text="No backoffice assets found in $(UfmExtensionsSharedDir)wwwroot. Build the TypeScript client first (cd Client &amp;&amp; npm run build)." />
+
+    <Delete Files="@(_UfmMirrorStale)" />
+
+    <Copy SourceFiles="@(_UfmSharedAsset)"
+          DestinationFiles="@(_UfmMirrorExpected)"
+          SkipUnchangedFiles="true" />
+  </Target>
+
+</Project>

@@ -23,5 +23,14 @@ export const manifests: Array<UmbExtensionManifest> = [
     meta: {
       alias: 'contentTypeAlias'
     }
+  },
+  {
+    type: 'ufmComponent',
+    alias: 'Umbraco.Community.Ufm.Extensions.Debug',
+    name: 'Debug Dump Ufm Component',
+    api: () => import('./components/debug-dump.component.js'),
+    meta: {
+      alias: 'debug'
+    }
   }
 ];

@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+  <!--
+    Umbraco 19 variant of the package (net11.0).
+
+    This project owns NO sources or assets of its own: it ships the client bundle from
+    ..\Umbraco.Community.Ufm.Extensions via UfmExtensions.Shared.props and
+    SharedBackofficeAssets.targets, and produces the same assembly name and PackageId as
+    the Umbraco 17 and 18 variants. Only the Umbraco package range and the target framework differ.
+
+    This produces the 19.x releases of the package. See docs/BUILDING.md.
+  -->
+
+  <Import Project="..\Umbraco.Community.Ufm.Extensions\UfmExtensions.Shared.props" />
+  <Import Project="..\Umbraco.Community.Ufm.Extensions\SharedBackofficeAssets.targets" />
+
+  <PropertyGroup>
+    <!-- Umbraco 19 targets .NET 11; the shared default is net10.0. -->
+    <TargetFramework>net11.0</TargetFramework>
+  </PropertyGroup>
+
+  <!-- The range flows into the packed nuspec, so the 19.x package installs only on Umbraco 19. -->
+  <ItemGroup>
+    <PackageReference Include="Umbraco.Cms.Web.Common" Version="[19.0.0, 20.0.0)" />
+  </ItemGroup>
+
+</Project>
