@@ -2,5 +2,7 @@
 
 Contributions to this package are most welcome! 
 
-There is a test site in the solution to make working with this repository easier.
-It is configured to do an unattended install, check `appSettings.json` for the login details.
+There are test sites for Umbraco 17, 18 and 19 in the solution (`src/Umbraco.Community.Ufm.Extensions.TestSite.v17`, `.v18` and `.v19`) to make working with this repository easier.
+Each is configured to do an unattended install, check `appsettings.Development.json` for the login details. The v19 site needs the .NET 11 SDK.
+
+The package itself is built from a shared folder by one project per Umbraco major; see [docs/BUILDING.md](../docs/BUILDING.md).

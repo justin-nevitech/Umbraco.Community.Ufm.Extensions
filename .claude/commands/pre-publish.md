@@ -22,12 +22,16 @@ dotnet test src/Umbraco.Community.Ufm.Extensions.slnx
 - If no test project exists, note that and recommend adding coverage for the UfmJS scope injection and context-fallback paths
 
 ## 4. Pack and Inspect
+Pack every major (see `docs/BUILDING.md`):
 ```bash
-dotnet pack src/Umbraco.Community.Ufm.Extensions/Umbraco.Community.Ufm.Extensions.csproj -c Release -o ./nupkg-check
+dotnet pack src/Umbraco.Community.Ufm.Extensions.v17/Umbraco.Community.Ufm.Extensions.v17.csproj -c Release /p:Version=17.0.0 -o ./nupkg-check/17
+dotnet pack src/Umbraco.Community.Ufm.Extensions.v18/Umbraco.Community.Ufm.Extensions.v18.csproj -c Release /p:Version=18.0.0 -o ./nupkg-check/18
+dotnet pack src/Umbraco.Community.Ufm.Extensions.v19/Umbraco.Community.Ufm.Extensions.v19.csproj -c Release /p:Version=19.0.0 -o ./nupkg-check/19
 ```
-Verify the nupkg contains:
-- `lib/net10.0/Umbraco.Community.Ufm.Extensions.dll`
-- `staticwebassets/` or `wwwroot/App_Plugins/UmbracoCommunityUfmExtensions/` with the built JS bundle + sourcemaps
+Verify each nupkg contains:
+- a single `lib/<tfm>/Umbraco.Community.Ufm.Extensions.dll`: `net10.0` for 17 and 18, `net11.0` for 19
+- a nuspec dependency on `Umbraco.Cms.Web.Common` bounded to its major: `[17.0.0, 18.0.0)`, `[18.0.0, 19.0.0)`, `[19.0.0, 20.0.0)`
+- `staticwebassets/App_Plugins/UmbracoCommunityUfmExtensions/` with the built JS bundle + sourcemaps, identical across the three packages and with no stale chunks
 - `README_nuget.md`
 - `LICENSE`
 - `icon.png`
@@ -39,12 +43,15 @@ Check these files are accurate and consistent:
 - `docs/README_nuget.md` — NuGet-audience version with absolute links back to GitHub
 - `umbraco-marketplace.json` — Title matches PackageId, Category set, Description present, Tags populated, IconUrl valid, IssueTrackerUrl correct
 - `CLAUDE.md` — architecture and commands still accurate
-- `src/Umbraco.Community.Ufm.Extensions/Umbraco.Community.Ufm.Extensions.csproj` — no stray `Product` duplication, `Title`/`Description`/`PackageTags` set, `PackageReadmeFile` and `PackageLicenseExpression` present
+- `docs/BUILDING.md` — layout, version and test-site tables match the wrapper and test-site csprojs
+- `src/Umbraco.Community.Ufm.Extensions/UfmExtensions.Shared.props` — no stray `Product` duplication, `Title`/`Description`/`PackageTags` set, `PackageReadmeFile` and `PackageLicenseExpression` present; the wrapper csprojs hold only their range and TFM
 
 ## 6. Verify CI/CD
-- `.github/workflows/release.yml` exists and references the correct `.csproj` path
-- Version is injected via `/p:Version=${{github.ref_name}}`
-- `NUGET_API_KEY` secret is referenced
+- `.github/workflows/release.yml` exists and selects `src/Umbraco.Community.Ufm.Extensions.v{major}` from the tag's major, failing on any major without a wrapper
+- It installs both the .NET 10 and .NET 11 SDKs
+- Version is injected via `/p:Version=${{ github.ref_name }}`
+- Publishing uses Trusted Publishing: `id-token: write` permission, `NuGet/login@v1` with `user: ${{ secrets.NUGET_USER }}`, and the push uses `steps.login.outputs.NUGET_API_KEY` (no stored API key)
+- Remind Justin that nuget.org needs a trusted publishing policy for this repo and workflow, and the repo needs the `NUGET_USER` secret
 - Release trigger pattern matches semver tags (`[0-9]+.[0-9]+.[0-9]+`)
 
 ## 7. Report

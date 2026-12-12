@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+  <!--
+    Umbraco 18 variant of the package (net10.0).
+
+    This project owns NO sources or assets of its own: it ships the client bundle from
+    ..\Umbraco.Community.Ufm.Extensions via UfmExtensions.Shared.props and
+    SharedBackofficeAssets.targets, and produces the same assembly name and PackageId as
+    the Umbraco 17 and 19 variants. Only the Umbraco package range and the target framework differ.
+
+    This produces the 18.x releases of the package. See docs/BUILDING.md.
+  -->
+
+  <Import Project="..\Umbraco.Community.Ufm.Extensions\UfmExtensions.Shared.props" />
+  <Import Project="..\Umbraco.Community.Ufm.Extensions\SharedBackofficeAssets.targets" />
+
+  <!-- The range flows into the packed nuspec, so the 18.x package installs only on Umbraco 18. -->
+  <ItemGroup>
+    <PackageReference Include="Umbraco.Cms.Web.Common" Version="[18.0.0, 19.0.0)" />
+  </ItemGroup>
+
+</Project>

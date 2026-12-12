@@ -1,6 +1,16 @@
 name: Release Package
 
-# This action will start when a correctly formatted tag is pushed (e.g. 0.1.0)
+# Starts when a correctly formatted version tag is pushed (e.g. 17.0.0).
+# Packaging is version-aligned: the package major tracks the Umbraco major, so the
+# project to pack is selected from the tag's leading major number:
+#   tag 17.x.y -> Umbraco.Community.Ufm.Extensions.v17  (Umbraco [17,18), net10.0)
+#   tag 18.x.y -> Umbraco.Community.Ufm.Extensions.v18  (Umbraco [18,19), net10.0)
+#   tag 19.x.y -> Umbraco.Community.Ufm.Extensions.v19  (Umbraco [19,20), net11.0)
+# All variants ship the same client bundle under one PackageId. See docs/BUILDING.md.
+#
+# Publishing uses NuGet Trusted Publishing (OIDC), so no long-lived API key is stored.
+# Requires a trusted publishing policy on nuget.org for this repo and workflow file,
+# and a NUGET_USER secret holding the nuget.org username (not email).
 
 on:
   push:
@@ -11,17 +21,41 @@ jobs:
   build:
     runs-on: ubuntu-latest
 
+    permissions:
+      id-token: write   # required for NuGet trusted publishing (OIDC)
+      contents: read
+
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
 
       - name: Setup .NET
-        uses: actions/setup-dotnet@v2
+        uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: 10.0.x
+          # 17.x/18.x tags build net10.0; 19.x tags build net11.0.
+          dotnet-version: |
+            10.0.x
+            11.0.x
+
+      - name: Select package project from tag major
+        id: project
+        run: |
+          major="${GITHUB_REF_NAME%%.*}"
+          case "$major" in
+            17|18|19) path="src/Umbraco.Community.Ufm.Extensions.v$major/Umbraco.Community.Ufm.Extensions.v$major.csproj" ;;
+            *) echo "::error::Tag major '$major' has no matching package project (expected 17, 18 or 19)." && exit 1 ;;
+          esac
+          echo "path=$path" >> "$GITHUB_OUTPUT"
 
       - name: Build & Pack
-        run: dotnet pack src/Umbraco.Community.Ufm.Extensions/Umbraco.Community.Ufm.Extensions.csproj -c Release /p:Version=${{github.ref_name}}
+        run: dotnet pack ${{ steps.project.outputs.path }} -c Release /p:Version=${{ github.ref_name }} -o ${{ github.workspace }}/artifacts
+
+      # Exchange the GitHub OIDC token for a short-lived NuGet API key.
+      - name: NuGet login (OIDC)
+        uses: NuGet/login@v1
+        id: login
+        with:
+          user: ${{ secrets.NUGET_USER }}
 
       - name: Push to NuGet
-        run: dotnet nuget push **/*.nupkg -k ${{secrets.NUGET_API_KEY}} -s https://api.nuget.org/v3/index.json
+        run: dotnet nuget push "${{ github.workspace }}/artifacts/*.nupkg" -k ${{ steps.login.outputs.NUGET_API_KEY }} -s https://api.nuget.org/v3/index.json --skip-duplicate

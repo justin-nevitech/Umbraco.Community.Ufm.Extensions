@@ -2,10 +2,18 @@
   <Folder Name="/Solution Items/">
     <File Path="../.github/CONTRIBUTING.md" />
     <File Path="../.github/README.md" />
+    <File Path="../docs/BUILDING.md" />
     <File Path="../docs/README_nuget.md" />
     <File Path="../umbraco-marketplace.json" />
   </Folder>
-  <Project Path="Umbraco.Community.Ufm.Extensions.TestSite/Umbraco.Community.Ufm.Extensions.TestSite.csproj" />
-  <Project Path="Umbraco.Community.Ufm.Extensions.TestSite.v16/Umbraco.Community.Ufm.Extensions.TestSite.v16.csproj" />
-  <Project Path="Umbraco.Community.Ufm.Extensions/Umbraco.Community.Ufm.Extensions.csproj" />
+  <Folder Name="/Shared/">
+    <File Path="Umbraco.Community.Ufm.Extensions/UfmExtensions.Shared.props" />
+    <File Path="Umbraco.Community.Ufm.Extensions/SharedBackofficeAssets.targets" />
+  </Folder>
+  <Project Path="Umbraco.Community.Ufm.Extensions.v17/Umbraco.Community.Ufm.Extensions.v17.csproj" />
+  <Project Path="Umbraco.Community.Ufm.Extensions.v18/Umbraco.Community.Ufm.Extensions.v18.csproj" />
+  <Project Path="Umbraco.Community.Ufm.Extensions.v19/Umbraco.Community.Ufm.Extensions.v19.csproj" />
+  <Project Path="Umbraco.Community.Ufm.Extensions.TestSite.v17/Umbraco.Community.Ufm.Extensions.TestSite.v17.csproj" />
+  <Project Path="Umbraco.Community.Ufm.Extensions.TestSite.v18/Umbraco.Community.Ufm.Extensions.TestSite.v18.csproj" />
+  <Project Path="Umbraco.Community.Ufm.Extensions.TestSite.v19/Umbraco.Community.Ufm.Extensions.TestSite.v19.csproj" />
 </Solution>

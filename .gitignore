@@ -357,3 +357,9 @@ src/.idea
 
 # MacOS
 .DS_Store
+
+# Mirrored backoffice assets in the per-major wrapper projects (build output; the source of
+# truth is src/Umbraco.Community.Ufm.Extensions/wwwroot)
+src/Umbraco.Community.Ufm.Extensions.v17/wwwroot/
+src/Umbraco.Community.Ufm.Extensions.v18/wwwroot/
+src/Umbraco.Community.Ufm.Extensions.v19/wwwroot/

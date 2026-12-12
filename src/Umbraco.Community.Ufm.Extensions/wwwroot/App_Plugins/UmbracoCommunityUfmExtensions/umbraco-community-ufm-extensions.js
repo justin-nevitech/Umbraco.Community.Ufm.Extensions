@@ -1,14 +1,14 @@
 import { UmbUfmRenderElement as f } from "@umbraco-cms/backoffice/ufm";
-import { UMB_BLOCK_ENTRY_CONTEXT as y, UMB_BLOCK_WORKSPACE_CONTEXT as l } from "@umbraco-cms/backoffice/block";
-import { UmbContextRequestEventImplementation as C } from "@umbraco-cms/backoffice/context-api";
-const c = f.prototype, r = Object.getOwnPropertyDescriptor(c, "value"), a = /* @__PURE__ */ Symbol.for("umbraco-community-ufm-extensions.render-scope-patched");
-if (r?.set && !r[a]) {
-  const o = r.set;
+import { UMB_BLOCK_ENTRY_CONTEXT as u, UMB_BLOCK_WORKSPACE_CONTEXT as y } from "@umbraco-cms/backoffice/block";
+import { UmbContextRequestEventImplementation as l } from "@umbraco-cms/backoffice/context-api";
+const c = f.prototype, m = Object.getOwnPropertyDescriptor(c, "value"), a = /* @__PURE__ */ Symbol.for("umbraco-community-ufm-extensions.render-scope-patched");
+if (m?.set && !m[a]) {
+  const o = m.set;
   Object.defineProperty(c, "value", {
-    ...r,
+    ...m,
     set(t) {
       if (t && typeof t == "object" && !Array.isArray(t)) {
-        const e = u(this);
+        const e = C(this);
         e && (t = {
           ...t,
           $contentTypeName: e.name,
@@ -17,16 +17,16 @@ if (r?.set && !r[a]) {
       }
       o.call(this, t);
     }
-  }), r[a] = !0;
+  }), m[a] = !0;
 }
-function u(o) {
+function C(o) {
   if (!o.isConnected) return;
-  const t = p(o, y);
+  const t = p(o, u);
   if (t) {
     const n = t.getContentElementTypeName?.() ?? "", i = t.getContentElementTypeAlias?.() ?? "";
     if (n || i) return { name: n, alias: i };
   }
-  const e = p(o, l);
+  const e = p(o, y);
   if (e) {
     const n = e.content?.structure?.getOwnerContentType?.();
     if (n) return { name: n.name ?? "", alias: n.alias ?? "" };
@@ -34,17 +34,17 @@ function u(o) {
 }
 function p(o, t) {
   const [e, n = "default"] = t.toString().split("#"), i = t.getDiscriminator?.();
-  let s;
+  let r;
   return o.dispatchEvent(
-    new C(
+    new l(
       e,
       n,
-      (m) => i && !i(m) ? !1 : (s = m, !0),
+      (s) => i && !i(s) ? !1 : (r = s, !0),
       !0
     )
-  ), s;
+  ), r;
 }
-const A = [
+const E = [
   {
     type: "ufmComponent",
     alias: "Umbraco.Community.Ufm.Extensions.ContentTypeName",
@@ -62,9 +62,18 @@ const A = [
     meta: {
       alias: "contentTypeAlias"
     }
+  },
+  {
+    type: "ufmComponent",
+    alias: "Umbraco.Community.Ufm.Extensions.Debug",
+    name: "Debug Dump Ufm Component",
+    api: () => import("./debug-dump.component-B38tIL7n.js"),
+    meta: {
+      alias: "debug"
+    }
   }
 ];
 export {
-  A as manifests
+  E as manifests
 };
 //# sourceMappingURL=umbraco-community-ufm-extensions.js.map
